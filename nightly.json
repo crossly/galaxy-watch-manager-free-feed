@@ -1,16 +1,16 @@
 {
   "channel": "nightly",
-  "version_name": "0.0.43.001",
-  "version_code": 43001,
-  "published_at": "2026-11-27T13:57:01Z",
+  "version_name": "0.0.43.002",
+  "version_code": 43002,
+  "published_at": "2026-11-29T06:15:08+08:00",
   "page_url": "https://github.com/crossly/galaxy-watch-manager-free-feed",
-  "apk_name": "galaxy-watch-manager-free-0.0.43.001.apk",
-  "apk_size": 35349424,
-  "sha256": "13c091d7e9929514b6ba7d0f610740699d0d116020520a34dccfe7859d3b1d74",
-  "apk_url": "https://raw.githubusercontent.com/crossly/galaxy-watch-manager-free-feed/b96c6c0b5960d0c7094797df43987daee6fcffa8/galaxy-watch-manager-free-0.0.43.001.apk",
-  "notes": "## 0.0.43.001 Nightly\n\n- **修复：兼容 Watch Samsung Health 7.x 睡眠协议（SRBR 能力协商 + 7-ACC 降级解析）**：Watch Samsung Health `7.1.4.001` 启用了 `sleep_message.sleep_library_version > 110500` 门控；此前未上报 `sleep_message`，导致手表降级录制 `version=1`（7-ACC，60 秒窗）并被旧解析器拒收。现手机能力协商已补齐 `tracker_feature.sleep_message`（`sleep_library_version=130500`）与 Watch 7.1.4 设备类型（`10061/10062/10065–10068`），重连握手后手表自动切回高精度 `version=2`（8-ACC，30 秒窗）；同时 `LocalSleepAnalyzer` 新增 `version=1`（7-ACC，`local_sensor_7acc_v1`）离线抢救推理（复用随包 `SleepInterface` JNI 与 1.4.24 评分）及未压缩 JSON 支持。\n- **修复：7.x `sleep_combined` 关联与评分/效率解析**：`SleepParser`、投影与健康导出 v7 接入 `sleep_combined` / `combined_id` 关联（防多子段时长翻倍），修复 `quality=0` 遮蔽 `sleep_score`、浮点 `efficiency` 截断并兼容未压缩 `sleep_status`。\n- **验证与验收边界**：版本 `0.0.43.001`（`43001`），沿用正式签名作为 Nightly 预发布。本地通过 Spotless、929 项 JVM 单测、Lint（0 错误）、Release 构建、1,595 项双语资源、101 项脚本回归与公开资源检查；Watch `7.1.4` 切回 `version=2` 与真机 7-ACC 原生 JNI 推理待真机验收。",
-  "source_name": "galaxy-watch-manager-free-0.0.43.001-source.tar.gz",
-  "source_size": 5935568,
-  "source_sha256": "3fca8a7c36076fea11c7b8ece4cde6b26205262dc8ad713410ef5e4539e412b8",
-  "source_url": "https://raw.githubusercontent.com/crossly/galaxy-watch-manager-free-feed/b96c6c0b5960d0c7094797df43987daee6fcffa8/galaxy-watch-manager-free-0.0.43.001-source.tar.gz"
+  "apk_name": "galaxy-watch-manager-free-0.0.43.002.apk",
+  "apk_size": 35365808,
+  "sha256": "1dc1e794008d4278c2d6c3ee27185b40bc7b8dd720db1a5ee2b58120329d794f",
+  "apk_url": "https://raw.githubusercontent.com/crossly/galaxy-watch-manager-free-feed/a1e008cab86c19d230be8d82cab003248d10af32/galaxy-watch-manager-free-0.0.43.002.apk",
+  "notes": "## 0.0.43.002 Nightly\n\n- **修复：手表重启反复弹出历史通知**：对齐 Wear OS GMS Bridger 墓碑协议，为 `WcsFrame.wearPathFrame` 与 `BridgerNotificationSender` 增加 `deleted=1` 空载荷删除帧；手机清除通知实时同步手表（离线持久化暂存、重连补发），手表滑动清除同步消除手机通知；升级后首次连接按设备执行一次性历史孤儿清理（仅省略 `phoneNode` 游标拉回手表存活旧通知并逐条补发删除墓碑），测试通知与探针改为固定身份覆盖更新。\n- **修复：跨 Samsung Health 6.x / 7.x 与全代手表睡眠分析兼容加固**：结合 REA 原生核验，清洗 `original_bed_time=0`、旧键名与越界编辑时间；宽容推断缺失/未来原始版本、补齐空 `rri_info` 并前置拦截全空 RRI；修正 `sleep_duration>0` 跳过 `sleep_raw_data` 回补及失败永久锁死问题；`SleepParser` 兼容 `WearableSleepDataV1` 显式 `endTime`、边界裁剪与双分期表择优防翻倍；投影与健康导出 v7 叠加本机分期时保留手表评分/效率并回补历史缓存。\n- **验证与验收边界**：版本 `0.0.43.002`（`43002`），沿用正式签名作为 Nightly 预发布。本地通过 Spotless、941 项 JVM 单测、Lint（0 错误）、Release 构建、1,595 项双语资源、101 项脚本回归与公开资源检查；手表重启通知清理与过夜睡眠实测待真机验收。",
+  "source_name": "galaxy-watch-manager-free-0.0.43.002-source.tar.gz",
+  "source_size": 5957528,
+  "source_sha256": "d6df7ccadb903464632fa323e6799a2c9d6151f43c41804667f263c7431bb056",
+  "source_url": "https://raw.githubusercontent.com/crossly/galaxy-watch-manager-free-feed/a1e008cab86c19d230be8d82cab003248d10af32/galaxy-watch-manager-free-0.0.43.002-source.tar.gz"
 }
