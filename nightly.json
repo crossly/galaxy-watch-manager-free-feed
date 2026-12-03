@@ -1,16 +1,16 @@
 {
   "channel": "nightly",
-  "version_name": "0.0.43.002",
-  "version_code": 43002,
-  "published_at": "2026-11-29T06:15:08+08:00",
+  "version_name": "0.0.43.003",
+  "version_code": 43003,
+  "published_at": "2026-12-03T04:56:54Z",
   "page_url": "https://github.com/crossly/galaxy-watch-manager-free-feed",
-  "apk_name": "galaxy-watch-manager-free-0.0.43.002.apk",
-  "apk_size": 35365808,
-  "sha256": "1dc1e794008d4278c2d6c3ee27185b40bc7b8dd720db1a5ee2b58120329d794f",
-  "apk_url": "https://raw.githubusercontent.com/crossly/galaxy-watch-manager-free-feed/a1e008cab86c19d230be8d82cab003248d10af32/galaxy-watch-manager-free-0.0.43.002.apk",
-  "notes": "## 0.0.43.002 Nightly\n\n- **修复：手表重启反复弹出历史通知**：对齐 Wear OS GMS Bridger 墓碑协议，为 `WcsFrame.wearPathFrame` 与 `BridgerNotificationSender` 增加 `deleted=1` 空载荷删除帧；手机清除通知实时同步手表（离线持久化暂存、重连补发），手表滑动清除同步消除手机通知；升级后首次连接按设备执行一次性历史孤儿清理（仅省略 `phoneNode` 游标拉回手表存活旧通知并逐条补发删除墓碑），测试通知与探针改为固定身份覆盖更新。\n- **修复：跨 Samsung Health 6.x / 7.x 与全代手表睡眠分析兼容加固**：结合 REA 原生核验，清洗 `original_bed_time=0`、旧键名与越界编辑时间；宽容推断缺失/未来原始版本、补齐空 `rri_info` 并前置拦截全空 RRI；修正 `sleep_duration>0` 跳过 `sleep_raw_data` 回补及失败永久锁死问题；`SleepParser` 兼容 `WearableSleepDataV1` 显式 `endTime`、边界裁剪与双分期表择优防翻倍；投影与健康导出 v7 叠加本机分期时保留手表评分/效率并回补历史缓存。\n- **验证与验收边界**：版本 `0.0.43.002`（`43002`），沿用正式签名作为 Nightly 预发布。本地通过 Spotless、941 项 JVM 单测、Lint（0 错误）、Release 构建、1,595 项双语资源、101 项脚本回归与公开资源检查；手表重启通知清理与过夜睡眠实测待真机验收。",
-  "source_name": "galaxy-watch-manager-free-0.0.43.002-source.tar.gz",
-  "source_size": 5957528,
-  "source_sha256": "d6df7ccadb903464632fa323e6799a2c9d6151f43c41804667f263c7431bb056",
-  "source_url": "https://raw.githubusercontent.com/crossly/galaxy-watch-manager-free-feed/a1e008cab86c19d230be8d82cab003248d10af32/galaxy-watch-manager-free-0.0.43.002-source.tar.gz"
+  "apk_name": "galaxy-watch-manager-free-0.0.43.003.apk",
+  "apk_size": 35390384,
+  "sha256": "5d2562a8ddb0589671be738622fc5cd9dae67c3e63f242c1622febdb5b340827",
+  "apk_url": "https://raw.githubusercontent.com/crossly/galaxy-watch-manager-free-feed/6e7b578ec0555c81b66d3bac019ae6a7be463802/galaxy-watch-manager-free-0.0.43.003.apk",
+  "notes": "## 0.0.43.003 Nightly\n\n- **修复：表盘已切换生效却未收到成功回馈及协议完整性加固**：反编译复核手表端 `WatchfaceApiStub`、手机端 `watch7plugin` 与 Wear OS Companion 协议，区分 `change_active_watchface` 写指令的即时回显与手表真实生效状态；新增 `WearWatchfaceParser` 实时解析手表随 RFCOMM 推送的 `/active/data/active_watch_face`（`I3`）、`/favorites/data/favorites_order`（`R5`）、`/favorites/data/favorite/<id>/`（`P5`）与 `/watch_face/<pkg>/<cls>`（隔离磁盘快照回放防旧状态覆盖），并结合 `watchface_order`（`msgType=1`）快速回读与多步退避回读（600ms–5.5s，8.5s 超时）消除慢切换被旧回包回滚的问题；同步补齐 `watchface_order_type` 双向同步/回执确认、`watchface_launch` 必回 `msgType=3` ACK、`watchface_restore` 自动刷新、`.ShortService` 归一化及系统占位表盘过滤。\n- **优化：表盘切换中态与结果反馈**：概览卡片与表盘管理页统一展示切换中状态并支持随时打断改切其他表盘（遵循系统减少动态效果设置）；确认生效后平滑切换并提示「已切换到 …」，手表拒绝或未切换时诚实提示实际状态。\n- **验证与验收边界**：版本 `0.0.43.003`（`43003`），沿用正式签名作为 Nightly 预发布。本地通过 Spotless、952 项 JVM 单测、Lint（0 错误）、Release 构建、1,603 项双语资源、101 项脚本回归与公开资源检查；真机表盘切换确认耗时与实机端到端体验待连机验收。",
+  "source_name": "galaxy-watch-manager-free-0.0.43.003-source.tar.gz",
+  "source_size": 5970896,
+  "source_sha256": "d112df8349c6bb0decc48457a75ecd2387be016571dad4d6b9599c004ea75e18",
+  "source_url": "https://raw.githubusercontent.com/crossly/galaxy-watch-manager-free-feed/6e7b578ec0555c81b66d3bac019ae6a7be463802/galaxy-watch-manager-free-0.0.43.003-source.tar.gz"
 }
