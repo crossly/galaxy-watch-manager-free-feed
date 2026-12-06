@@ -1,16 +1,16 @@
 {
   "channel": "nightly",
-  "version_name": "0.0.43.003",
-  "version_code": 43003,
-  "published_at": "2026-12-03T04:56:54Z",
+  "version_name": "0.0.43.004",
+  "version_code": 43004,
+  "published_at": "2026-12-06T16:30:19Z",
   "page_url": "https://github.com/crossly/galaxy-watch-manager-free-feed",
-  "apk_name": "galaxy-watch-manager-free-0.0.43.003.apk",
-  "apk_size": 35390384,
-  "sha256": "5d2562a8ddb0589671be738622fc5cd9dae67c3e63f242c1622febdb5b340827",
-  "apk_url": "https://raw.githubusercontent.com/crossly/galaxy-watch-manager-free-feed/6e7b578ec0555c81b66d3bac019ae6a7be463802/galaxy-watch-manager-free-0.0.43.003.apk",
-  "notes": "## 0.0.43.003 Nightly\n\n- **修复：表盘已切换生效却未收到成功回馈及协议完整性加固**：反编译复核手表端 `WatchfaceApiStub`、手机端 `watch7plugin` 与 Wear OS Companion 协议，区分 `change_active_watchface` 写指令的即时回显与手表真实生效状态；新增 `WearWatchfaceParser` 实时解析手表随 RFCOMM 推送的 `/active/data/active_watch_face`（`I3`）、`/favorites/data/favorites_order`（`R5`）、`/favorites/data/favorite/<id>/`（`P5`）与 `/watch_face/<pkg>/<cls>`（隔离磁盘快照回放防旧状态覆盖），并结合 `watchface_order`（`msgType=1`）快速回读与多步退避回读（600ms–5.5s，8.5s 超时）消除慢切换被旧回包回滚的问题；同步补齐 `watchface_order_type` 双向同步/回执确认、`watchface_launch` 必回 `msgType=3` ACK、`watchface_restore` 自动刷新、`.ShortService` 归一化及系统占位表盘过滤。\n- **优化：表盘切换中态与结果反馈**：概览卡片与表盘管理页统一展示切换中状态并支持随时打断改切其他表盘（遵循系统减少动态效果设置）；确认生效后平滑切换并提示「已切换到 …」，手表拒绝或未切换时诚实提示实际状态。\n- **验证与验收边界**：版本 `0.0.43.003`（`43003`），沿用正式签名作为 Nightly 预发布。本地通过 Spotless、952 项 JVM 单测、Lint（0 错误）、Release 构建、1,603 项双语资源、101 项脚本回归与公开资源检查；真机表盘切换确认耗时与实机端到端体验待连机验收。",
-  "source_name": "galaxy-watch-manager-free-0.0.43.003-source.tar.gz",
-  "source_size": 5970896,
-  "source_sha256": "d112df8349c6bb0decc48457a75ecd2387be016571dad4d6b9599c004ea75e18",
-  "source_url": "https://raw.githubusercontent.com/crossly/galaxy-watch-manager-free-feed/6e7b578ec0555c81b66d3bac019ae6a7be463802/galaxy-watch-manager-free-0.0.43.003-source.tar.gz"
+  "apk_name": "galaxy-watch-manager-free-0.0.43.004.apk",
+  "apk_size": 23606012,
+  "sha256": "9b394126166171846a47eb162168b71d9173abd081b69d411de8ee387e17c61a",
+  "apk_url": "https://raw.githubusercontent.com/crossly/galaxy-watch-manager-free-feed/85d97dda047c2319e9f27d910a925d0330affc92/galaxy-watch-manager-free-0.0.43.004.apk",
+  "notes": "## 0.0.43.004 Nightly\n\n- **修复：全项目逆向协议校准**：对齐反编译官方手表与手机协议，修复 `pedometer_day_summary` 精确 UTC 午夜 `day_time` 在负时区偏移 1 天的问题并兼容 GZIP `binning_data`；接入官方手表 `delete.info` 删除墓碑防陈旧重放复活；归并 `location_data` 与 `location_data_internal` 保留运动暂停分段并同步导出至 `workout_routes.json`；校准心率主值口径（仅取 `heart_rate`/`bpm`）、楼层小数累加后取整、SHM 能力声明（仅广播已实现的 `capability_ecg`/`capability_bp`）、ECG v2 无法判定原因码 `7`/`8` 与 BP 首次/重新校准动作；补齐 `WcsPieceAssembler` 单片 SHA-1 校验、`DataMap` 模板克隆原生线型保持（`Float`/`Double`/`LongArray`/`FloatArray`/`StringArray`）及 Bridger 官方波浪号路径转义（向后兼容 `%` 解码）。\n- **优化：全链路性能、Compose 渲染与 Release R8 构建**：`HealthRecordStore` 改为浅拷贝归一化、按模块单调版本号与零拷贝快照构造，`HealthJson` 引入有界不可变解压 LRU 缓存，`HealthDataProjection` 实现按域版本增量缓存投影（合成 30 天数据集增量步数投影单次约 1 ms），`EnergyScoreCalculator` 引入区间缓存与二分查找，`HealthArchive` 改为 64 KiB 缓冲流式导出并保持 Health Export v7 Schema 与 SHA-256 语义不变；冷启动离线缓存恢复移至 `Dispatchers.IO` 异步执行防首帧阻塞，`HealthRepository.persistHealthCache` 增加脏追踪避免重复编码未变大对象，`DiagnosticLogStore`/`DiagnosticValue` 改为持久化缓冲流与零正则脱敏；优化图表格式器/读数缓存、ECG 视口裁剪绘制、绘制期",
+  "source_name": "galaxy-watch-manager-free-0.0.43.004-source.tar.gz",
+  "source_size": 6005881,
+  "source_sha256": "5098962d7d53efda76de80b0093adc8af9df2215d97f137bc59fe16c315a9a9f",
+  "source_url": "https://raw.githubusercontent.com/crossly/galaxy-watch-manager-free-feed/85d97dda047c2319e9f27d910a925d0330affc92/galaxy-watch-manager-free-0.0.43.004-source.tar.gz"
 }
